@@ -3,6 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { estaCerrado, estadoGetic, tiempoEnVivo, type Reporte } from "@/lib/reportes";
 
+/** Apagado por egress de Supabase (2026-11-26). En true vuelve el panel, el mapa y los horarios. */
+export const PANEL_SUPERVISOR_ACTIVO = false;
+
 export type Solicitud = {
   id: number;
   perfil_id: string;

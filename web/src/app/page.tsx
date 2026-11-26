@@ -1,9 +1,10 @@
 import GeticShell from "@/components/GeticShell";
 import SupervisorShell from "@/components/SupervisorShell";
+import PanelPausado from "@/components/PanelPausado";
 import PanelSupervisor from "@/components/PanelSupervisor";
 import type { Reporte } from "@/lib/reportes";
 import { sesionActual } from "@/lib/sesion";
-import { datosPanel, rolActual } from "@/lib/supervisor";
+import { datosPanel, PANEL_SUPERVISOR_ACTIVO, rolActual } from "@/lib/supervisor";
 import Inicio, { type DiaHorario } from "./inicio";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,13 @@ export default async function Home() {
   const { supabase, user, nombre, puesto, inicio } = await sesionActual();
 
   if ((await rolActual()) === "supervisor") {
+    if (!PANEL_SUPERVISOR_ACTIVO) {
+      return (
+        <SupervisorShell nombre={nombre}>
+          <PanelPausado />
+        </SupervisorShell>
+      );
+    }
     const datos = await datosPanel();
     return (
       <SupervisorShell nombre={nombre}>
